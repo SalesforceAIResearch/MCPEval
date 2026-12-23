@@ -1,6 +1,6 @@
-# Lumify Sports Intelligence MCP Server
+# SettleSports (formerly Lumify) Sports Intelligence MCP Server
 
-A Model Context Protocol (MCP) server that exposes [Lumify](https://lumify.ai) sports intelligence to MCPEval — schedules, teams, players, events/scores, betting odds, and explainable bet confidence across 8+ sports.
+A Model Context Protocol (MCP) server that exposes [SettleSports](https://settlesports.com) sports intelligence to MCPEval — schedules, teams, players, events/scores, betting odds, and explainable bet confidence across 8+ sports.
 
 This complements the existing [`sports`](../sports/) server (balldontlie.io) with a broader multi-sport surface plus odds and intelligence tools.
 
@@ -14,19 +14,19 @@ This complements the existing [`sports`](../sports/) server (balldontlie.io) wit
 
 ## Getting Your API Key
 
-Lumify supports a **free instant key with no signup**:
+SettleSports supports a **free instant key with no signup**:
 
-1. Open [https://lumify.ai/docs/ai](https://lumify.ai/docs/ai)
-2. Complete the Turnstile check and copy the `lmfy-...` key (100 credits, 14-day expiry)
-3. Or create a persistent account key at [https://lumify.ai/api-keys](https://lumify.ai/api-keys)
+1. Open [https://settlesports.com/docs/ai](https://settlesports.com/docs/ai)
+2. Complete the Turnstile check and copy the `sset-...` key (100 credits, 14-day expiry)
+3. Or create a persistent account key at [https://settlesports.com/api-keys](https://settlesports.com/api-keys)
 
 Set the environment variable:
 
 ```bash
-export LUMIFY_API_KEY="lmfy-..."
+export LUMIFY_API_KEY="sset-..."
 
 # Optional overrides
-# export LUMIFY_BASE_URL="https://lumify.ai"
+# export LUMIFY_BASE_URL="https://settlesports.com"
 # export VERIFY_SSL=false
 ```
 
@@ -64,17 +64,17 @@ mcp-eval auto \
 
 Once connected, ask:
 
-- "What sports does Lumify cover?"
+- "What sports does SettleSports cover?"
 - "List NBA teams"
 - "Find players named Curry in the NBA"
 - "Show tonight's NBA events with scores"
 - "Get odds for event 12345"
-- "What does Lumify's bet intelligence say about event 12345?"
+- "What does SettleSports' bet intelligence say about event 12345?"
 
 ## Notes
 
 - Auth header: `Authorization: Bearer <LUMIFY_API_KEY>`
 - Cursor pagination uses `after_id` / `next_after_id` on teams, players, and events
-- Event date windows (`date_from` / `date_to`) are limited to 90 days by the Lumify API
+- Event date windows (`date_from` / `date_to`) are limited to 90 days by the SettleSports API
 - Odds and intelligence calls may consume additional credits when data is available
-- Docs: https://lumify.ai/docs · OpenAPI: https://lumify.ai/openapi.json · Hosted MCP: https://lumify.ai/mcp
+- Docs: https://settlesports.com/docs · OpenAPI: https://settlesports.com/openapi.json · Hosted MCP: https://settlesports.com/mcp

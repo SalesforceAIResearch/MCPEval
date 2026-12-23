@@ -1,10 +1,10 @@
 #!/usr/bin/env uv run
 """Lumify Sports Intelligence MCP server for MCPEval.
 
-Wraps the Lumify REST API (https://lumify.ai) so agent evaluation tasks can
+Wraps the SettleSports (formerly Lumify) REST API (https://settlesports.com) so agent evaluation tasks can
 exercise real sports schedules, odds, and explainable bet intelligence.
 
-Requires LUMIFY_API_KEY. Free instant keys (no signup): https://lumify.ai/docs/ai
+Requires LUMIFY_API_KEY. Free instant keys (no signup): https://settlesports.com/docs/ai
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-DEFAULT_BASE_URL = "https://lumify.ai"
+DEFAULT_BASE_URL = "https://settlesports.com"
 # Free-tier keys allow ~20 req/min; stay under that with headroom.
 RATE_LIMIT_MAX = 15
 RATE_LIMIT_WINDOW = 60
@@ -118,7 +118,7 @@ async def _request(method: str, path: str, params: Optional[Dict[str, Any]] = No
             "status": "error",
             "error_message": (
                 "LUMIFY_API_KEY is not set. Get a free instant key (no signup) at "
-                "https://lumify.ai/docs/ai and export LUMIFY_API_KEY=lmfy-..."
+                "https://settlesports.com/docs/ai and export LUMIFY_API_KEY=sset-..."
             ),
         }
 
